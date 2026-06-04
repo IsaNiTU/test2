@@ -1361,7 +1361,7 @@ contains
       call FileReadParameter( this%PistonMass, paramsFile%iounit , IdPistonMass, .false. )
       write( IOBuffer, '("Mass of piston (reduced): ",T26, F15.9)' ) this%PistonMass
       call LogWrite
-      write( IOBuffer, '("Mass of piston: ",T26, F15.9, " kg/m^4")' ) this%PistonMass * UnitMass / UnitLength**4
+      write( IOBuffer, '("Mass of piston: ",T26, ES15.5, " kg/m^4")' ) this%PistonMass * UnitMass / UnitLength**4
       call LogWrite
     end if
 
@@ -13317,7 +13317,7 @@ componentLoop:       do i = 1, this%NRealComponents
     if( SimulationType .eq. MolecularDynamics .and. ConstantPressure ) then
       write( IOBuffer, '("Mass of piston (reduced)", T36, ":", F20.9)' ) this%PistonMass
       call FileWrite(this%errorsFile)
-      write( IOBuffer, '("Mass of piston", T36, ":", F20.9," kg/m^4")' ) this%PistonMass * UnitMass / UnitLength**4
+      write( IOBuffer, '("Mass of piston", T36, ":", ES20.5," kg/m^4")' ) this%PistonMass * UnitMass / UnitLength**4
       call FileWrite(this%errorsFile)
       call FileWriteBlank(this%errorsFile)
     end if
