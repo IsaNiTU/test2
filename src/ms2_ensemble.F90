@@ -13702,7 +13702,7 @@ componentLoop:       do i = 1, this%NRealComponents
         end do
         Average  = Average - this%SumA01resI%Average - log(this%Density)
         Variance = sqrt(Variance + this%SumA01resI%Variance**2)
-        write( IOBuffer, '("A00", T29, "Dimensionless, residual:", 2F20.9)' ) Average, Variance
+        write( IOBuffer, '("A00", T13, "Dimensionless, residual:", 2F20.9)' ) Average, Variance
         call FileWrite(this%errorsFile)
         call FileWriteBlank(this%errorsFile)
       end if
