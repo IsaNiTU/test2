@@ -11788,7 +11788,7 @@ componentLoop:       do i = 1, this%NRealComponents
 
                   call writeAverages(this%SumTotalDipoleMoment, this%resultFile, this%runaveFile, parallelMC=.true.)
 
-                  call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile, parallelMC=.true.)
+                  call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile,'(" ",F10.3)', parallelMC=.true.)
 
               endif
 
@@ -11883,7 +11883,7 @@ componentLoop:       do i = 1, this%NRealComponents
 
                 call writeAverages(this%SumTotalDipoleMoment, this%resultFile, this%runaveFile, parallelMC=.true.)
 
-                call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile, parallelMC=.true.)
+                call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile,'(" ",F10.3)', parallelMC=.true.)
 
             endif
 
@@ -11999,7 +11999,7 @@ componentLoop:       do i = 1, this%NRealComponents
 
               call writeAverages(this%SumTotalDipoleMoment, this%resultFile, this%runaveFile, parallelMC=.true.)
 
-              call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile, parallelMC=.true.)
+              call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile,'(" ",F10.3)', parallelMC=.true.)
 
           endif
 
@@ -12109,7 +12109,7 @@ componentLoop:       do i = 1, this%NRealComponents
 
             call writeAverages(this%SumTotalDipoleMoment, this%resultFile, this%runaveFile, parallelMC=.false.)
 
-            call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile, parallelMC=.false.)
+            call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile,'(" ",F10.3)', parallelMC=.true.)
 
         endif
 
@@ -12232,7 +12232,7 @@ componentLoop:       do i = 1, this%NRealComponents
 
             call writeAverages(this%SumTotalDipoleMoment, this%resultFile, this%runaveFile, parallelMC=.false.)
 
-            call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile, parallelMC=.false.)
+            call writeAverages(this%SumTotalDipoleMomentSquared, this%resultFile, this%runaveFile,'(" ",F10.3)', parallelMC=.false.)
 
         endif
 
@@ -13425,7 +13425,7 @@ componentLoop:       do i = 1, this%NRealComponents
 
     ! Dielectric constant
     if( this%NDipoleMax > 0 ) then
-      write( IOBuffer, '("Dielectric constant" T36, ":",  ES20.5 )' ) this%RFEpsilon
+      write( IOBuffer, '("Dielectric constant", T36, ":",  ES20.5 )' ) this%RFEpsilon
       call FileWrite(this%errorsFile)
     end if
     call FileWriteBlank(this%errorsFile)
